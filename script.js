@@ -12,9 +12,14 @@ const floorY = 420;
 const ceilY = 100;
 const cW = 36, cH = 32;
 
+const bgImg = new Image();
+bgImg.src = 'bg-sky.jpg';
+let bgLoaded = false;
+bgImg.onload = () => { bgLoaded = true; };
+
 let mode = 'bot';
 let playing = false;
-let speed = 420, dist = 0, last = 0;
+let speed = 420, dist = 0, bgX = 0, last = 0;
 let floors = [], ceils = [], players = [];
 
 document.getElementById('mode-bot').onclick = () => {
@@ -42,6 +47,7 @@ function fillTrack() {
 function startGame() {
     speed = 420;
     dist = 0;
+    bgX = 0;
     floors = [{ x: -20, w: 520 }];
     ceils = [{ x: -20, w: 520 }];
     fillTrack();
@@ -81,6 +87,9 @@ function update(dt) {
     dist += (speed * dt) / 35;
     distLabel.textContent = `${Math.floor(dist)} м`;
 
+    bgX -= speed * 0.25 * dt;
+    if (bgX <= -W) bgX += W;
+
     [floors, ceils].forEach(list => {
         list.forEach(s => s.x -= speed * dt);
         while (list[0] && list[0].x + list[0].w < -60) list.shift();
@@ -114,18 +123,37 @@ function update(dt) {
     }
 }
 
+function drawBackground() {
+    if (bgLoaded) {
+        ctx.drawImage(bgImg, bgX, 0, W, H);
+        ctx.drawImage(bgImg, bgX + W, 0, W, H);
+    } else {
+        ctx.fillStyle = '#29a3e8';
+        ctx.fillRect(0, 0, W, H);
+    }
+}
+
 function draw() {
-    ctx.fillStyle = '#9ad1ed';
-    ctx.fillRect(0, 0, W, H);
+    drawBackground();
 
     floors.forEach(s => {
-        ctx.fillStyle = '#8c5a32'; ctx.fillRect(s.x, floorY, s.w, H - floorY);
-        ctx.fillStyle = '#6ab04c'; ctx.fillRect(s.x, floorY, s.w, 12);
+        ctx.fillStyle = '#7a4b26';
+        ctx.fillRect(s.x, floorY, s.w, 16);
+        ctx.fillStyle = '#5ca83e';
+        ctx.fillRect(s.x, floorY, s.w, 6);
+        ctx.strokeStyle = '#2b190c';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(s.x, floorY, s.w, 16);
     });
 
     ceils.forEach(s => {
-        ctx.fillStyle = '#a46b3e'; ctx.fillRect(s.x, 0, s.w, ceilY);
-        ctx.fillStyle = '#7c4d28'; ctx.fillRect(s.x, ceilY - 10, s.w, 10);
+        ctx.fillStyle = '#9c6234';
+        ctx.fillRect(s.x, ceilY - 16, s.w, 16);
+        ctx.fillStyle = '#6e4220';
+        ctx.fillRect(s.x, ceilY - 6, s.w, 6);
+        ctx.strokeStyle = '#2b190c';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(s.x, ceilY - 16, s.w, 16);
     });
 
     players.forEach(p => {
