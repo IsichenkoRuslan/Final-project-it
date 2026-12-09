@@ -1,5 +1,5 @@
 body {
-    background-color: #000080;
+    background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 50%, #38bdf8 100%);
     color: #ffff00;
     font-family: "Comic Sans MS", Arial, sans-serif;
     text-align: center;
@@ -60,11 +60,6 @@ button.active-mode {
     border-color: #8888ff;
 }
 
-#game-canvas {
-    background-color: #9ad1ed;
-    border: 3px solid #000000;
-    display: block;
-}
 
 #hud-bar {
     width: 760px;
@@ -84,7 +79,8 @@ button.active-mode {
     display: none !important;
 }
 
-.footer {
-    font-size: 14px;
-    color: #00ffff;
+#game-canvas {
+    background-color: #9ad1ed;
+    border: 3px solid #000000;
+    display: block;
 }
