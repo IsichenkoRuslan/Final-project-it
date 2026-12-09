@@ -6,13 +6,11 @@ body {
     margin: 0;
 }
 
-
 h1 {
     color: #00ff00;
     text-shadow: 2px 2px #ff0000;
     margin-top: 20px;
 }
-
 
 #game-window {
     width: 800px;
@@ -21,7 +19,7 @@ h1 {
     border: 6px outset #ffffff;
     margin: 20px auto;
     color: #000000;
-
+    position: relative;
 
     display: flex;
     flex-direction: column;
@@ -29,23 +27,62 @@ h1 {
     align-items: center;
 }
 
+#menu-box p {
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.mode-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 14px 0;
+}
 
 button {
     background-color: #ff0000;
     color: #ffffff;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: bold;
-    padding: 10px 30px;
+    padding: 8px 22px;
     border: 4px outset #ff8888;
     cursor: pointer;
 }
-
 
 button:hover {
     background-color: #00ff00;
     color: #000000;
 }
 
+button.active-mode {
+    background-color: #000080;
+    color: #ffff00;
+    border-color: #8888ff;
+}
+
+#game-canvas {
+    background-color: #9ad1ed;
+    border: 3px solid #000000;
+    display: block;
+}
+
+#hud-bar {
+    width: 760px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+#menu-btn {
+    font-size: 14px;
+    padding: 4px 14px;
+}
+
+.hidden {
+    display: none !important;
+}
 
 .footer {
     font-size: 14px;

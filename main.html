@@ -1,20 +1,34 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
+    <title>Гра про курочку</title>
     <link rel="stylesheet" href="style1.css">
 </head>
 <body>
 
-<h1>=== игра про курочку ===</h1>
-
+<h1>=== гра про курочку ===</h1>
 
 <div id="game-window">
-    <p>ТУТ БУДЕТ ИГРА</p>
-    <button>ИГРАТЬ</button>
+    <div id="menu-box">
+        <p id="status-text">Обери режим та натисни почати</p>
+        <div class="mode-row">
+            <button type="button" id="mode-bot" class="active-mode">Проти бота</button>
+            <button type="button" id="mode-pvp">На двох</button>
+        </div>
+        <p id="hint-text">Керування: W, Пробіл, Enter, ↑ або клік</p>
+        <button type="button" id="play-btn">ГРАТИ</button>
+    </div>
+
+    <canvas id="game-canvas" width="760" height="520" class="hidden"></canvas>
+    <div id="hud-bar" class="hidden">
+        <span id="dist-label">0 м</span>
+        <button type="button" id="menu-btn">Меню</button>
+    </div>
 </div>
 
 <p class="footer">Footer</p>
 
+<script src="script.js"></script>
 </body>
 </html>
